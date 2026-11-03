@@ -1,0 +1,359 @@
+{
+  "worldId": "world_1_forest_expedition",
+  "worldWidth": 5200,
+  "characterStartX": 180,
+  "nightDestinationX": 4800,
+  "stage1_assembly": {
+    "taskId": "assemble_flashlight",
+    "hintTimersSeconds": {
+      "tier1": 12,
+      "tier2": 24,
+      "tier3": 36
+    },
+    "rigBasePosition": {
+      "x": 640,
+      "y": 300
+    },
+    "sourceAsset": "flashlightShell",
+    "sockets": [
+      {
+        "id": "battery",
+        "anchorId": "battery"
+      },
+      {
+        "id": "reflector",
+        "anchorId": "reflector",
+        "requiredPredecessorId": "battery"
+      },
+      {
+        "id": "bulb",
+        "anchorId": "bulb",
+        "requiredPredecessorId": "reflector"
+      },
+      {
+        "id": "lens_cap",
+        "anchorId": "lens_cap",
+        "requiredPredecessorId": "bulb"
+      }
+    ],
+    "parts": [
+      {
+        "id": "part_battery",
+        "targetSocketId": "battery",
+        "homeX": 340,
+        "homeY": 505,
+        "initialRotation": -0.15,
+        "hidingSpot": {
+          "prop": "rock",
+          "worldX": 340,
+          "worldY": 505,
+          "peekOffset": {
+            "x": 42,
+            "y": -6
+          },
+          "propX": 300,
+          "propY": 520
+        }
+      },
+      {
+        "id": "part_reflector",
+        "targetSocketId": "reflector",
+        "homeX": 720,
+        "homeY": 430,
+        "initialRotation": 0.2,
+        "hidingSpot": {
+          "prop": "hollow_tree",
+          "worldX": 720,
+          "worldY": 430,
+          "peekOffset": {
+            "x": 0,
+            "y": 10
+          },
+          "propX": 720,
+          "propY": 460
+        }
+      },
+      {
+        "id": "part_bulb",
+        "targetSocketId": "bulb",
+        "homeX": 1095,
+        "homeY": 430,
+        "initialRotation": -0.1,
+        "hidingSpot": {
+          "prop": "branch",
+          "worldX": 1095,
+          "worldY": 430,
+          "peekOffset": {
+            "x": 0,
+            "y": 0
+          },
+          "propX": 960,
+          "propY": 520
+        }
+      },
+      {
+        "id": "part_lens_cap",
+        "targetSocketId": "lens_cap",
+        "homeX": 560,
+        "homeY": 548,
+        "initialRotation": 0.12,
+        "hidingSpot": {
+          "prop": "path",
+          "worldX": 560,
+          "worldY": 548,
+          "peekOffset": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      }
+    ]
+  },
+  "stoppingPoint_fork": {
+    "forkWorldX": 1250,
+    "branches": [
+      {
+        "id": "path_upper_bridge",
+        "label": "Firefly Bridge",
+        "previewCameraX": 2550,
+        "signAnchorId": "plank_upper"
+      },
+      {
+        "id": "path_lower_hollow",
+        "label": "Owl Hollow Trail",
+        "previewCameraX": 4100,
+        "signAnchorId": "plank_lower"
+      }
+    ]
+  },
+  "transition_dayToNight": {
+    "startX": 4200,
+    "endX": 4700
+  },
+  "audio": {
+    "dayAmbienceUrl": null,
+    "nightAmbienceUrl": null
+  },
+  "art": {
+    "skyDay": {
+      "url": "/assets/world1/sky_day.png?v=5"
+    },
+    "skyNight": {
+      "url": "/assets/world1/sky_night.png?v=5"
+    },
+    "hillsFar": {
+      "url": "/assets/world1/hills_far.png?v=5"
+    },
+    "treesMid": {
+      "url": "/assets/world1/trees_mid_day.png?v=5"
+    },
+    "ground": {
+      "url": "/assets/world1/ground_tile.png?v=5"
+    },
+    "rock": {
+      "url": "/assets/world1/rock_mossy.png?v=5"
+    },
+    "hollowTree": {
+      "url": "/assets/world1/tree_hollow.png?v=5"
+    },
+    "branch": {
+      "url": "/assets/world1/branch_low.png?v=5"
+    },
+    "bush": {
+      "url": "/assets/world1/bush.png?v=5"
+    },
+    "forkSign": {
+      "url": "/assets/world1/fork_signpost.png?v=6",
+      "anchors": [
+        {
+          "id": "plank_upper",
+          "x": 460,
+          "y": 285,
+          "rotation": -0.3,
+          "shape": { "kind": "rect", "w": 280, "h": 48 }
+        },
+        {
+          "id": "plank_lower",
+          "x": 470,
+          "y": 530,
+          "rotation": 0.22,
+          "shape": { "kind": "rect", "w": 300, "h": 48 }
+        }
+      ]
+    },
+    "nightOwl": {
+      "url": "/assets/world1/night_stump_owl.png?v=5"
+    },
+    "workbench": {
+      "url": "/assets/world1/workbench_stump.png?v=5"
+    },
+    "flashlightShell": {
+      "url": "/assets/world1/flashlight_complete.png?v=1",
+      "anchors": [
+        {
+          "id": "battery",
+          "x": 252,
+          "y": 482,
+          "shape": { "kind": "circle", "r": 78 }
+        },
+        {
+          "id": "reflector",
+          "x": 376,
+          "y": 482,
+          "shape": { "kind": "circle", "r": 80 }
+        },
+        {
+          "id": "bulb",
+          "x": 499,
+          "y": 482,
+          "shape": { "kind": "circle", "r": 80 }
+        },
+        {
+          "id": "lens_cap",
+          "x": 623,
+          "y": 482,
+          "shape": { "kind": "circle", "r": 78 }
+        }
+      ]
+    },
+    "beamCone": {
+      "url": "/assets/world1/beam_cone.png?v=5"
+    },
+    "shadow": {
+      "url": "/assets/world1/shadow_soft.png?v=5"
+    },
+    "uiPanel": {
+      "url": "/assets/world1/ui_panel_9slice.png?v=5"
+    },
+    "uiButtonBlue": {
+      "url": "/assets/world1/ui_button_blue.png?v=5"
+    },
+    "uiButtonGreen": {
+      "url": "/assets/world1/ui_button_green.png?v=5"
+    },
+    "charIdle": {
+      "url": "/assets/world1/char_idle_0.png?v=5",
+      "frames": 1
+    },
+    "charWalk": {
+      "url": "/assets/world1/char_walk_0.png?v=5",
+      "frames": 5
+    },
+    "charLook": {
+      "url": "/assets/world1/char_look_0.png?v=5",
+      "frames": 2
+    },
+    "parts": {
+      "part_battery": {
+        "url": "/assets/world1/part_battery_0.png?v=5",
+        "frames": 3
+      },
+      "part_reflector": {
+        "url": "/assets/world1/part_reflector_0.png?v=5",
+        "frames": 3
+      },
+      "part_bulb": {
+        "url": "/assets/world1/part_bulb_0.png?v=5",
+        "frames": 3
+      },
+      "part_lens_cap": {
+        "url": "/assets/world1/part_lens_cap_0.png?v=5",
+        "frames": 3
+      }
+    }
+  },
+  "parallax": [
+    {
+      "asset": "hillsFar",
+      "factor": 0.2,
+      "y": 200,
+      "height": 360
+    },
+    {
+      "asset": "treesMid",
+      "factor": 0.5,
+      "y": 80,
+      "height": 480
+    },
+    {
+      "asset": "ground",
+      "factor": 1,
+      "y": 420,
+      "height": 300
+    }
+  ],
+  "narrative": {
+    "loadingText": "Loading forest adventure…",
+    "introStatus": "Find the 4 flashlight parts hidden in the forest and bring them to the workbench",
+    "hints": {
+      "tier1": "Hint: a glowing part is waiting near its hiding spot",
+      "tier2": "Hint: follow the nudge toward the workbench",
+      "tier3": "Hint: try the nudged part again"
+    },
+    "assembledStatus": "Flashlight ready! Walking to the trail fork…",
+    "forkArrivalStatus": "Peek both trails, then pick one",
+    "forkPanelTitle": "Two trails ahead — peek before you choose",
+    "peekButton": "Peek",
+    "goButton": "Go!",
+    "peekingStatusTemplate": "Peeking: {label}",
+    "walkingToNightStatus": "Heading into the night forest…",
+    "completeStatus": "Assessment complete",
+    "resultsTitle": "World 1 Assessment",
+    "resultLabels": {
+      "total": "Total Score",
+      "impulsivity": "Impulsivity Index",
+      "processingSpeed": "Processing Speed",
+      "scaffolding": "Scaffolding Independence",
+      "pathChosen": "Path Chosen"
+    },
+    "recommendationsTitle": "Recommendations",
+    "defaultRecommendation": "Great exploratory behavior — keep offering open-ended trail choices.",
+    "nightClearingLabel": "Night Clearing"
+  },
+  "scoring": {
+    "weights": {
+      "impulsivity": 0.4,
+      "processingSpeed": 0.35,
+      "scaffolding": 0.25
+    },
+    "exploration": {
+      "both": 100,
+      "one": 60,
+      "none": 25
+    },
+    "invalidDropPenaltyPer": 8,
+    "invalidDropPenaltyMax": 40,
+    "speed": {
+      "targetSeconds": 15,
+      "penaltyPerSecond": 2.5,
+      "floor": 20
+    },
+    "hintPenalties": {
+      "0": 0,
+      "1": 10,
+      "2": 25,
+      "3": 45
+    },
+    "recommendations": {
+      "inspectNone": "Encourage pausing at stopping points to preview both trails before choosing.",
+      "invalidDrops": {
+        "threshold": 3,
+        "text": "Practice visual-spatial part matching before dragging pieces."
+      },
+      "hintTier": {
+        "minTier": 2,
+        "text": "Break multi-step assembly tasks into smaller guided sub-goals."
+      }
+    }
+  },
+  "decor": {
+    "bushXs": [
+      150,
+      450,
+      1100,
+      1500,
+      2100
+    ],
+    "walkToForkDurationSec": 2.8
+  }
+}

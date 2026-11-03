@@ -1,0 +1,35 @@
+{
+  "name": "world1-poc",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "World 1 Proof of Concept: declarative world config, deterministic behavioral telemetry, continuous PixiJS presentation",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "backoffice": "vite --host 127.0.0.1 --port 5173 --open /backoffice.html",
+    "build": "tsc --noEmit -p tsconfig.json && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "test": "vitest run",
+    "test:a11y": "playwright test e2e/a11y.spec.ts",
+    "sim": "node scripts/sim-playthrough.mjs",
+    "sim:loop": "node scripts/sim-playthrough.mjs --loops 3",
+    "sim:headed": "node scripts/sim-playthrough.mjs --headed"
+  },
+  "dependencies": {
+    "gsap": "^3.12.5",
+    "howler": "^2.2.4",
+    "pixi.js": "^8.6.6",
+    "xstate": "^5.19.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
+    "@playwright/test": "^1.64.1",
+    "@types/howler": "^2.2.12",
+    "@types/node": "^26.6.6",
+    "sharp": "^0.35.5",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.11",
+    "vitest": "^3.0.5"
+  }
+}

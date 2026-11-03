@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Backoffice — Control Center</title>
+    <link rel="stylesheet" href="/src/backoffice/styles.css" />
+  </head>
+  <body>
+    <div id="bo-root">
+      <header class="bo-toolbar">
+        <div class="bo-brand">Control Center</div>
+        <label class="bo-field-inline">
+          World
+          <select id="bo-world-select"></select>
+        </label>
+        <span id="bo-dirty" class="bo-dirty" hidden>Unsaved changes</span>
+        <div class="bo-toolbar-actions">
+          <button type="button" id="bo-revert" class="bo-btn">Revert</button>
+          <button type="button" id="bo-save" class="bo-btn bo-btn-primary">Save</button>
+        </div>
+      </header>
+
+      <div class="bo-body">
+        <aside class="bo-editor">
+          <nav class="bo-tabs" role="tablist">
+            <button type="button" class="bo-tab active" data-tab="narrative">Narrative</button>
+            <button type="button" class="bo-tab" data-tab="layout">Layout</button>
+            <button type="button" class="bo-tab" data-tab="scoring">Scoring</button>
+            <button type="button" class="bo-tab" data-tab="art">Art</button>
+            <button type="button" class="bo-tab" data-tab="anchors">Anchors</button>
+            <button type="button" class="bo-tab" data-tab="raw">Raw JSON</button>
+          </nav>
+          <div id="bo-issues" class="bo-issues" hidden></div>
+          <div id="bo-panels" class="bo-panels">
+            <section id="panel-narrative" class="bo-panel active" data-panel="narrative"></section>
+            <section id="panel-layout" class="bo-panel" data-panel="layout" hidden></section>
+            <section id="panel-scoring" class="bo-panel" data-panel="scoring" hidden></section>
+            <section id="panel-art" class="bo-panel" data-panel="art" hidden></section>
+            <section id="panel-anchors" class="bo-panel" data-panel="anchors" hidden></section>
+            <section id="panel-raw" class="bo-panel" data-panel="raw" hidden></section>
+          </div>
+        </aside>
+
+        <section class="bo-preview">
+          <div class="bo-preview-bar">
+            <span>Live preview</span>
+            <button type="button" id="bo-reload-preview" class="bo-btn bo-btn-sm">Reload</button>
+          </div>
+          <iframe id="bo-preview-frame" title="Game preview"></iframe>
+        </section>
+      </div>
+    </div>
+    <script type="module" src="/src/backoffice/main.ts"></script>
+  </body>
+</html>
